@@ -75,8 +75,20 @@ Vanilla has many more `GenLayer`s than just these: check the rest of the documen
 
 # Fine Print
 
-Some other miscellaneous facts about layers that might prove useful.
+Some other important miscellaneous facts about layers that might prove useful.
+
+## Layer Seeding
 
 Layers have a *seed* value, used to determine the exact shape of the randomness in that layer. Since layers are sampled at potentially lots of different sizes and scales, it's important that the random number generator always returns the same sequence for a given X and Z position. The random seed of a layer is independent from all the other layers, so a layer can be inserted in the middle and other layers won't change (e.g. this is how 1.13 introduced the Bamboo Forest biome without moving any other biomes around). (Note that when using ZenBiomes, this isn't the case if you let me automatically assign the seed.)
 
-Much like how a chunk full of blocks isn't regenerated when you leave and come back, the biome map is only generated once for a particular chunk and is saved into the world file. Unfortunately this means you will have to generate a new world to see any changes you make to the biome map. (But it's also the reason modded devices and machines can change the biome map.)
+## Low and High Detail Maps
+
+Minecraft actually uses two biome maps. One pixel in the low detail biome map represents a 4x4 region in the high detail biome map. It uses the two at different times in the world generation process, but it always assumes there is that relation between their dimensions.
+
+If the relation does not hold, very strange and unexpected artifacts will start to appear in world generation. It's not uncommon for land to start generating in ocean biomes, for example:
+
+(add that picture)
+
+## Persistence
+
+Much like how a chunk full of blocks isn't regenerated when you leave and come back, the biome map is only generated once for a particular chunk and is saved into the world file. Unfortunately this means you will have to generate a new world to see any changes you make to the biome map. (But it's also the reason modded devices and machines can change biomes, too.)
