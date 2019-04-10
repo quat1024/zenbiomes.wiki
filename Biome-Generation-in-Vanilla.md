@@ -83,9 +83,9 @@ Layers have a *seed* value, used to determine the exact shape of the randomness 
 
 ## Low and High Detail Maps
 
-Minecraft actually uses two biome maps. One pixel in the low detail biome map represents a 4x4 region in the high detail biome map. It uses the two at different times in the world generation process, but it always assumes there is that relation between their dimensions.
+Minecraft actually uses two biome maps. One pixel in the high detail map represents one column of blocks in the world, and one pixel in the low detail map represents a 4x4 region of pixels in the high detail map. In other words, the low-detail map is four times smaller than the high-detail map; pixel (800, 200) in the HD map is probably the same as pixel (200, 50) in the LD map.
 
-If the relation does not hold, very strange and unexpected artifacts will start to appear in world generation. It's not uncommon for land to start generating in ocean biomes, for example:
+Minecraft uses the two at different times in world generation internals, but it always assumes there is that relation between their dimensions. If the relation does not hold, **very strange and unexpected artifacts will start to appear in world generation,** such as biomes generating a huge amount of the "wrong" land type:
 
 (add that picture)
 
